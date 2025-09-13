@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guida Completa ai Passivi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            background: #f8f9fa;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: #6c757d;
+            transition: all 0.3s ease;
+            position: relative;
+            min-width: 180px;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .tab.active {
+            background: white;
+            color: #2c3e50;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        .section h3 {
+            color: #34495e;
+            margin: 25px 0 15px 0;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .formula {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: 600;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        .example {
+            background: #e8f5e8;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .example strong {
+            color: #1e7e34;
+        }
+
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #f39c12;
+        }
+
+        .note strong {
+            color: #d68910;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        tr:hover {
+            background: #e3f2fd;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .construction {
+            background: #e1f5fe;
+            border: 2px solid #29b6f6;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .construction h4 {
+            color: #0277bd;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                min-width: auto;
+            }
+            
+            .tab-content {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Guida Completa ai Passivi</h1>
+            <p>Tutte le regole di riferimento per i passivi in inglese</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('tab1')">PASSIVES (ALL TENSES)</button>
+            <button class="tab" onclick="showTab('tab2')">HAVE SOMETHING DONE</button>
+            <button class="tab" onclick="showTab('tab3')">DOPPIO PASSIVO</button>
+            <button class="tab" onclick="showTab('tab4')">PASSIVI IMPERSONALI</button>
+            <button class="tab" onclick="showTab('tab5')">PASSIVE TO ACTIVE</button>
+        </div>
+
+        <!-- TAB 1: PASSIVES (ALL TENSES) -->
+        <div id="tab1" class="tab-content active">
+            <div class="section">
+                <h2>🔄 Forma del Passivo</h2>
+                
+                <div class="formula">
+                    SOGGETTO + TO BE (coniugato) + PARTICIPIO PASSATO
+                </div>
+
+                <h3>Present Simple e Past Simple</h3>
+                <p><strong>Present Simple:</strong> Il verbo ausiliare <span class="highlight">to be</span> si coniuga al presente seguito dal participio passato del verbo che indica l'azione.</p>
+                <p><strong>Past Simple:</strong> Il verbo ausiliare <span class="highlight">to be</span> si coniuga al passato seguito dal participio passato del verbo che indica l'azione.</p>
+
+                <div class="example">
+                    <strong>Present Simple:</strong><br>
+                    • Active: They check passports → Passive: Passports <span class="highlight">are checked</span><br>
+                    • Active: The referee interrupted the match → Passive: The match <span class="highlight">was interrupted</span> by the referee
+                </div>
+
+                <div class="note">
+                    <strong>Nota:</strong> Il complemento oggetto della frase attiva diventa il soggetto di quella passiva, e il soggetto della frase attiva diventa il complemento d'agente. La forma passiva del verbo si costruisce con l'ausiliare <strong>to be</strong> al tempo appropriato e il participio passato del verbo principale seguito dall'indicazione del complemento d'agente introdotto dalla preposizione <strong>by</strong>.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📅 Tutti i Tempi Verbali</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tempo</th>
+                                <th>Forma Attiva</th>
+                                <th>Forma Passiva</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Present Continuous</strong></td>
+                                <td>He's fixing the door</td>
+                                <td>The door <span class="highlight">is being fixed</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Present Perfect Simple</strong></td>
+                                <td>They've consulted a famous doctor</td>
+                                <td>A famous doctor <span class="highlight">has been consulted</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Past Continuous</strong></td>
+                                <td>Police were checking our driving licence</td>
+                                <td>Our driving licence <span class="highlight">was being checked</span> by the police</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Past Perfect</strong></td>
+                                <td>The press agent had announced the release</td>
+                                <td>The release <span class="highlight">had been announced</span> by the press agent</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Future con will</strong></td>
+                                <td>Italians will elect the new members of parliament</td>
+                                <td>The new members of parliament <span class="highlight">will be elected</span> by Italians</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Future con going to</strong></td>
+                                <td>They are going to install a new alarm system</td>
+                                <td>A new alarm system <span class="highlight">is going to be installed</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Future Perfect</strong></td>
+                                <td>They will have opened the museum by next week</td>
+                                <td>The museum <span class="highlight">will have been opened</span> by next week</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Present Conditional</strong></td>
+                                <td>We would repair the car, but it's too old</td>
+                                <td>The car <span class="highlight">would be repaired</span>, but it's too old</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Past Conditional</strong></td>
+                                <td>He would have completed the report</td>
+                                <td>The report <span class="highlight">would have been completed</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Infinito presente</strong></td>
+                                <td>They want to cancel the concert</td>
+                                <td>They want the concert <span class="highlight">to be cancelled</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Infinito passato</strong></td>
+                                <td>I'd like them to have approved my proposal</td>
+                                <td>I'd like my proposal <span class="highlight">to have been approved</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Forma in -ing presente</strong></td>
+                                <td>Being welcomed with applause is encouraging</td>
+                                <td><span class="highlight">Being welcomed</span> with applause is encouraging</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Forma in -ing passato</strong></td>
+                                <td>Having been welcomed with boos he decided not to give the talk</td>
+                                <td><span class="highlight">Having been welcomed</span> with boos he decided not to give the talk</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🔧 Verbi Modali al Passivo</h2>
+                
+                <p>Anche i verbi modali ammettono la forma passiva:</p>
+                
+                <div class="construction">
+                    <h4>Presente:</h4>
+                    <p><strong>Unfortunately your car must be scrapped as it can't be repaired.</strong><br>
+                    Sfortunatamente la tua auto deve essere rottamata in quanto non può essere riparata.</p>
+                </div>
+
+                <div class="construction">
+                    <h4>Passato:</h4>
+                    <p><strong>The economic measures could have been approved by the majority of the members of parliament.</strong><br>
+                    Le misure economiche avrebbero potuto essere approvate dalla maggioranza dei deputati.</p>
+                    
+                    <p><strong>Great results might have been achieved with the help of the international community.</strong><br>
+                    Grandi risultati avrebbero potuto essere raggiunti con l'aiuto della comunità internazionale.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📝 Uso del Passivo</h2>
+                
+                <p>In inglese, la forma passiva mette in evidenza un'azione o il suo risultato, piuttosto che chi la compie.</p>
+                
+                <h3>Si usa quando:</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Chi compie l'azione non è conosciuto o è poco importante:</strong><br>
+                        <em>The Mona Lisa was stolen in 1911.</em></li>
+                    <li><strong>Per istruzioni, avvisi e divieti:</strong><br>
+                        <em>Children under 16 are not admitted.</em></li>
+                    <li><strong>Per descrivere procedimenti ed esperimenti scientifici:</strong><br>
+                        <em>Sugar is added to the mixture.</em></li>
+                </ul>
+
+                <div class="note">
+                    <strong>English Usage:</strong> Nell'inglese informale è molto frequente usare <span class="highlight">get</span> al posto di <span class="highlight">be</span> per indicare che qualcosa si è verificato in modo fortuito o improvvisamente.<br>
+                    <em>What? She got fired?</em> (Cosa? È stata licenziata?)
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>⚠️ Remember</h2>
+                
+                <div class="note">
+                    <strong>Il complemento d'agente si omette quando non è noto oppure non è rilevante ai fini dell'azione.</strong><br><br>
+                    Nelle domande in forma passiva si inizia con l'ausiliare con i pronomi interrogativi <strong>who</strong> e <strong>what</strong> si mette in fondo alla frase, e nelle risposte si omette il complemento d'agente se non si può rispondere.<br><br>
+                    Se il soggetto della frase attiva è un pronome personale (<em>you, we, they</em>) o indefinito (<em>someone, somebody</em>), nella forma passiva si omette il complemento d'agente.
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: HAVE SOMETHING DONE -->
+        <div id="tab2" class="tab-content">
+            <div class="section">
+                <h2>🔨 Have Something Done</h2>
+                
+                <div class="formula">
+                    SOGGETTO + HAVE + COMPLEMENTO + PARTICIPIO PASSATO
+                </div>
+
+                <p>La costruzione <span class="highlight">have something done</span> (= farsi fare qualcosa) si usa quando il soggetto non compie l'azione ma la fa compiere ad altri.</p>
+
+                <div class="example">
+                    <strong>Mary and Tim painted their flat</strong><br>
+                    Ci dice che Mary e Tim sono stati gli imbianchini, cioè hanno pitturato il loro appartamento.
+                </div>
+
+                <div class="example">
+                    <strong>Jenny and John had their flat painted</strong><br>
+                    Ci dice che Jenny e John hanno fatto pitturare il loro appartamento.
+                </div>
+
+                <h3>Altri esempi:</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tempo Verbale</th>
+                                <th>Esempio</th>
+                                <th>Traduzione</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Present Simple</strong></td>
+                                <td>She washes her car every Sunday<br>She has her car washed every Sunday</td>
+                                <td>Si fa lavare la macchina ogni domenica</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Present Simple</strong></td>
+                                <td>I must clean my suit this week<br>I must have my suit cleaned this week</td>
+                                <td>Devo farmi pulire il vestito questa settimana</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Future</strong></td>
+                                <td>I'll mend that broken window<br>I'll have that broken window mended</td>
+                                <td>Mi farò riparare quella finestra rotta</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Going to</strong></td>
+                                <td>Sheila is going to cut her hair<br>Sheila is going to have her hair cut</td>
+                                <td>Sheila ha intenzione di farsi tagliare i capelli</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note">
+                    <strong>Nota importante:</strong> In questa costruzione <span class="highlight">have</span> non è un verbo ausiliare. Infatti le frasi negative e interrogative al Present Simple e al Past Simple si fanno con una forma di <strong>do</strong>:<br><br>
+                    <em>I don't have my teeth checked very regularly.</em><br>
+                    <em>Where did you have your hair cut?</em>
+                </div>
+
+                <div class="construction">
+                    <h4>Get invece di Have</h4>
+                    <p>Talvolta si usa <span class="highlight">get</span> invece di <span class="highlight">have</span> con lo stesso significato:</p>
+                    <p><strong>I must get my suit cleaned.</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: DOPPIO PASSIVO -->
+        <div id="tab3" class="tab-content">
+            <div class="section">
+                <h2>👥 Verbi con Due Complementi</h2>
+                
+                <p>I verbi che reggono due complementi come <span class="highlight">bring, buy, give, offer, pay, promise</span> ammettono due possibili forme passive. Osserva gli esempi:</p>
+
+                <div class="construction">
+                    <h4>Costruzione personale:</h4>
+                    <p><strong>Forma Attiva:</strong> I gave Sally's mother the good news<br>
+                    <strong>Forma Passiva:</strong> Sally's mother was given the good news<br>
+                    <em>Ho dato alla madre di Sally la bella notizia → Alla madre di Sally è stata data la bella notizia</em></p>
+                </div>
+
+                <div class="construction">
+                    <h4>Costruzione regolare:</h4>
+                    <p><strong>Forma Attiva:</strong> I gave the good news to Sally's mother<br>
+                    <strong>Forma Passiva:</strong> The good news was given to Sally's mother<br>
+                    <em>Ho dato la bella notizia alla madre di Sally → La bella notizia è stata data alla madre di Sally</em></p>
+                </div>
+
+                <div class="note">
+                    <strong>La costruzione più comune è quella personale,</strong> dove il complemento indiretto della frase attiva diventa il soggetto della frase passiva.
+                </div>
+
+                <div class="note">
+                    <strong>Nella costruzione regolare</strong> si può omettere la preposizione se il complemento indiretto è un pronome.<br>
+                    <em>I sent her a bunch of flowers → A bunch of flowers was sent (to) her.</em>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>♾️ Verbi + Infinito con/senza TO</h2>
+                
+                <p>I verbi come <span class="highlight">describe, explain, dictate, introduce, repeat, report, suggest</span> che alla forma attiva richiedono la costruzione verbo + complemento diretto + to + complemento indiretto, alla forma passiva mantengono solo la <strong>costruzione regolare</strong>.</p>
+
+                <div class="example">
+                    <strong>Attiva:</strong> The policeman described the scene to the police officer<br>
+                    <strong>Passiva:</strong> The scene was described to the police officer
+                </div>
+
+                <h3>Verbi seguiti dall'infinito con o senza TO</h3>
+                
+                <p>I verbi <span class="highlight">ask, bid, instruct, invite, order, tell, warn, etc.</span> che alla forma attiva sono generalmente seguiti da <span class="highlight">that</span> + frase, alla forma passiva richiedono la costruzione complemento oggetto + infinito con <strong>to</strong>, alla forma passiva mantengono la struttura dell'infinito con <strong>to</strong>:</p>
+
+                <div class="construction">
+                    <h4>Con that + frase:</h4>
+                    <p><strong>Attiva:</strong> He asked Melissa to repeat the explanation<br>
+                    <strong>Passiva:</strong> Melissa was asked to repeat the explanation</p>
+                </div>
+
+                <div class="construction">
+                    <h4>Con infinito:</h4>
+                    <p><strong>Attiva:</strong> They told their daughter not to open the door<br>
+                    <strong>Passiva:</strong> Their daughter was told not to open the door</p>
+                </div>
+
+                <p>Il verbo <span class="highlight">make</span> e i verbi di percezione che alla forma attiva sono seguiti dalla costruzione complemento oggetto + infinito senza <strong>to</strong>, alla forma passiva richiedono l'infinito con <strong>to</strong>:</p>
+
+                <div class="example">
+                    <strong>Attiva:</strong> He made me feel sad<br>
+                    <strong>Passiva:</strong> I was made to feel sad<br><br>
+                    <strong>Attiva:</strong> I saw him climb over the wall<br>
+                    <strong>Passiva:</strong> He was seen to climb over the wall
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: PASSIVI IMPERSONALI -->
+        <div id="tab4" class="tab-content">
+            <div class="section">
+                <h2>🤔 Costruzione Impersonale e Personale</h2>
+                
+                <p>Alcuni verbi, come <span class="highlight">say, think, report, believe, suppose, expect, know, consider</span> possono avere <strong>due costruzioni passive</strong> che traducono la forma impersonale italiana <em>si dice, si pensa, si riporta, si crede, si suppone, si sa</em>, ecc.</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Forma Attiva</th>
+                                <th>Costruzione Passiva Impersonale</th>
+                                <th>Costruzione Passiva Personale</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="3"><strong>Riferimento al presente o al futuro</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Newspapers report that the show is a flop<br><em>I giornali riportano che lo spettacolo è un fiasco</em></td>
+                                <td><span class="highlight">It is reported that</span> the show is a flop</td>
+                                <td>The show <span class="highlight">is reported to be</span> a flop</td>
+                            </tr>
+                            <tr>
+                                <td>Everybody expects that he will lose the elections<br><em>Tutti si aspettano che lui perderà le elezioni</em></td>
+                                <td><span class="highlight">It is expected that</span> he will lose the elections</td>
+                                <td>He <span class="highlight">is expected to lose</span> the elections</td>
+                            </tr>
+                            <tr>
+                                <td colspan="3"><strong>Riferimento al passato</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Everybody knows that he was in prison for five years<br><em>Tutti sanno che lui è stato in prigione per cinque anni</em></td>
+                                <td><span class="highlight">It is known that</span> he was in prison for five years</td>
+                                <td>He <span class="highlight">is known to have been</span> in prison for five years</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note">
+                    <strong>Attenzione!</strong> Nella costruzione personale il verbo è seguito da:<br><br>
+                    <strong>• Infinito presente</strong> (present infinitive): <span class="highlight">to + forma base</span><br>
+                    per riferirsi ad una situazione/azione del presente o del futuro<br><br>
+                    <strong>• Infinito passato</strong> (perfect infinitive): <span class="highlight">to have + participio passato</span><br>
+                    per riferirsi ad una situazione/azione passata (o comunque antecedente)
+                </div>
+
+                <div class="construction">
+                    <h4>Forma Progressiva</h4>
+                    <p>L'infinito può anche essere nella <strong>forma progressiva</strong> (ma solo con i verbi di azione):</p>
+                    
+                    <p><strong>Presente:</strong><br>
+                    They suppose he is working for FBI → He is supposed <span class="highlight">to be working</span> for FBI</p>
+                    
+                    <p><strong>Passato:</strong><br>
+                    They suppose he was working for FBI → He is supposed <span class="highlight">to have been working</span> for FBI</p>
+                </div>
+
+                <div class="example">
+                    <strong>Altri esempi:</strong><br>
+                    • <em>People think that football players are paid too much</em><br>
+                    → <span class="highlight">It is thought that</span> football players are paid too much<br>
+                    → Football players <span class="highlight">are thought to be paid</span> too much<br><br>
+                    
+                    • <em>Everybody expects that Michael Swan will break the world record</em><br>
+                    → <span class="highlight">It is expected that</span> Michael Swan will break the world record<br>
+                    → Michael Swan <span class="highlight">is expected to break</span> the world record
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: PASSIVE TO ACTIVE -->
+        <div id="tab5" class="tab-content">
+            <div class="section">
+                <h2>🔄 Dal Passivo all'Attivo</h2>
+                <p>Come trasformare frasi dal passivo all'attivo</p>
+            </div>
+
+            <div class="section">
+                <h2>📝 Struttura del Passivo</h2>
+                
+                <div class="formula">
+                    SOGGETTO + BE (tempo giusto) + PARTICIPIO PASSATO (+ BY + AGENTE)
+                </div>
+
+                <div class="example">
+                    <strong>Esempi:</strong><br>
+                    • The report <span class="highlight">is written</span> by Marco.<br>
+                    • The report <span class="highlight">was written</span> by Marco.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🔀 Passaggio da Passivo ad Attivo</h2>
+
+                <div class="construction">
+                    <h4>Step 1: Trova l'agente</h4>
+                    <p>Trova l'agente (chi compie l'azione, introdotto da <span class="highlight">"by"</span>).<br>
+                    <strong>Se non c'è →</strong> usa <em>Somebody, People, They</em>.</p>
+                </div>
+
+                <div class="construction">
+                    <h4>Step 2: Inverti soggetto e oggetto</h4>
+                    <p>Il soggetto del passivo diventa l'oggetto dell'attivo.<br>
+                    L'agente del passivo diventa il soggetto dell'attivo.</p>
+                </div>
+
+                <div class="construction">
+                    <h4>Step 3: Adatta il verbo</h4>
+                    <p>Adatta il verbo al tempo giusto nella forma attiva.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>⏰ Tempi Verbali Corrispondenti</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Forma Passiva</th>
+                                <th>Tempo Verbale</th>
+                                <th>Forma Attiva</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="highlight">am/are/is</span> + participio</td>
+                                <td>Present Simple</td>
+                                <td>Verbo alla forma base</td>
+                            </tr>
+                            <tr>
+                                <td><span class="highlight">was/were</span> + participio</td>
+                                <td>Past Simple</td>
+                                <td>Verbo al passato</td>
+                            </tr>
+                            <tr>
+                                <td><span class="highlight">has/have been</span> + participio</td>
+                                <td>Present Perfect</td>
+                                <td>has/have + participio</td>
+                            </tr>
+                            <tr>
+                                <td><span class="highlight">will be</span> + participio</td>
+                                <td>Future Simple</td>
+                                <td>will + forma base</td>
+                            </tr>
+                            <tr>
+                                <td><span class="highlight">am/are/is being</span> + participio</td>
+                                <td>Present Continuous</td>
+                                <td>am/are/is + -ing</td>
+                            </tr>
+                            <tr>
+                                <td><span class="highlight">was/were being</span> + participio</td>
+                                <td>Past Continuous</td>
+                                <td>was/were + -ing</td>
+                            </tr>
+                            <tr>
+                                <td><span class="highlight">modal + be</span> + participio</td>
+                                <td>Modal Verbs</td>
+                                <td>modal + base verb</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>❓ Domande e Negative</h2>
+
+                <h3>Domande:</h3>
+                <div class="example">
+                    <strong>Passivo:</strong> Was the house built by them?<br>
+                    <strong>Attivo:</strong> <span class="highlight">Did they build the house?</span>
+                </div>
+
+                <h3>Negative:</h3>
+                <div class="example">
+                    <strong>Passivo:</strong> The book isn't read by anyone<br>
+                    <strong>Attivo:</strong> <span class="highlight">Nobody reads the book.</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>⚠️ Attenzione a:</h2>
+
+                <h3>1. Preposizioni</h3>
+                <div class="example">
+                    <strong>Passivo:</strong> The students were laughed <span class="highlight">at</span> by the teacher<br>
+                    <strong>Attivo:</strong> The teacher laughed <span class="highlight">at</span> the students.
+                </div>
+
+                <h3>2. Doppi oggetti</h3>
+                <div class="example">
+                    <strong>Passivo:</strong> He was given a book by his uncle<br>
+                    <strong>Attivo:</strong> His uncle gave <span class="highlight">him</span> a book.
+                </div>
+
+                <h3>3. Forme impersonali</h3>
+                <div class="example">
+                    <strong>Passivo:</strong> It is said that she is intelligent<br>
+                    <strong>Attivo:</strong> <span class="highlight">People say</span> that she is intelligent.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); color: white; text-align: center; padding: 20px; margin-top: 40px;">
+        <p style="margin: 0; font-size: 0.9em; opacity: 0.9;">
+            2025 - Pagina creata dal Dipartimento di Inglese dell'IIS MENDEL - Villa Cortese (MI)
+        </p>
+    </footer>
+
+    <script>
+        function showTab(tabId) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected tab content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
